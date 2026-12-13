@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIXEL CHALLENGE — Guess It. Prove It. Win It.</title>
+  <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="/css/player.css">
+</head>
+<body>
+  <main class="hero-shell">
+    <div class="hero-card card card-glow text-center">
+      <div class="flex justify-center mb-2">
+        <div class="brand">
+          <img src="/assets/logo.svg" alt="PIXEL CHALLENGE" class="brand-logo" style="width:52px;height:52px;">
+          <div style="text-align:left;">
+            <div class="brand-title" style="font-size:1.75rem;">PIXEL CHALLENGE</div>
+            <div class="brand-tagline">Guess It. Prove It. Win It.</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-muted mb-3">
+        Real-time LAN multiplayer image guessing quiz. Enter your 6-digit Game PIN to join with your team or sign in as the host administrator.
+      </p>
+
+      <form id="quick-pin-form" class="mb-3" autocomplete="off">
+        <div class="form-group">
+          <label for="quick-pin" class="form-label">Enter 6-Digit Game PIN</label>
+          <input id="quick-pin" class="input pin-input" type="text" inputmode="numeric" maxlength="6" placeholder="000000" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Join Challenge</button>
+      </form>
+
+      <div id="quick-error" class="alert alert-error hidden"></div>
+
+      <div class="flex gap-2 justify-center flex-wrap mt-2" style="padding-top:16px;border-top:1px solid var(--border);">
+        <a href="/player/join.html" class="btn btn-secondary">Player Join Page</a>
+        <a href="/admin/login.html" class="btn btn-ghost">Admin Portal</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById('quick-pin-form');
+      const input = document.getElementById('quick-pin');
+      const errBox = document.getElementById('quick-error');
+
+      // Check if player already has an active team session
+      PixelApp.apiFetch('/api/player/session').then((res) => {
+        if (res && res.authenticated && res.team) {
+          if (res.game.status === 'completed' && res.game.answers_revealed) {
+            window.location.href = '/results/leaderboard.html?pin=' + encodeURIComponent(res.game.game_pin);
+          } else if (res.game.status === 'active' || res.game.status === 'completed') {
+            window.location.href = '/player/game.html';
+          } else {
+            window.location.href = '/player/lobby.html';
+          }
+        }
+      }).catch(() => {});
+
+      input.addEventListener('input', () => {
+        input.value = input.value.replace(/\D/g, '').slice(0, 6);
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errBox.classList.add('hidden');
+        const pin = input.value.trim();
+        if (!/^\d{6}$/.test(pin)) {
+          errBox.textContent = 'Please enter a valid 6-digit numeric PIN.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        try {
+          await PixelApp.apiFetch('/api/player/validate-pin?pin=' + encodeURIComponent(pin));
+          window.location.href = '/player/register-team.html?pin=' + encodeURIComponent(pin);
+        } catch (err) {
+          errBox.textContent = err.message || 'Game PIN not found.';
+          errBox.classList.remove('hidden');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — PIXEL CHALLENGE</title>
+  <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar"></aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div class="flex items-center gap-2">
+          <button type="button" id="mobile-menu-btn" class="btn btn-secondary btn-sm mobile-menu-btn">Menu</button>
+          <h1 class="page-title">Dashboard</h1>
+        </div>
+        <div class="game-selector-bar">
+          <label for="active-game-select" class="text-muted" style="font-size:0.82rem;text-transform:uppercase;">Active Game:</label>
+          <select id="active-game-select" class="select"></select>
+          <a href="/admin/create-game.html" class="btn btn-primary btn-sm">+ New Game</a>
+        </div>
+      </div>
+
+      <div id="no-game-banner" class="card text-center hidden">
+        <h2 class="mb-1">No Games Created Yet</h2>
+        <p class="text-muted mb-2">Create your first PIXEL CHALLENGE game to generate a 6-digit PIN and QR code.</p>
+        <a href="/admin/create-game.html" class="btn btn-primary">Create First Game</a>
+      </div>
+
+      <div id="dashboard-content" class="hidden">
+        <!-- Overview Cards -->
+        <section class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-label">Total Teams</div>
+            <div class="metric-value text-accent" id="m-total-teams">0</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Connected Teams</div>
+            <div class="metric-value text-success" id="m-connected-teams">0</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Current Question</div>
+            <div class="metric-value" id="m-current-q">0 / 20</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Game Status</div>
+            <div class="metric-value" id="m-game-status" style="font-size:1.3rem;padding-top:4px;">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Total Submissions</div>
+            <div class="metric-value" id="m-submissions">0</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Leading Team</div>
+            <div class="metric-value text-gold" id="m-leading-team" style="font-size:1.2rem;padding-top:4px;">—</div>
+          </div>
+        </section>
+
+        <section class="two-col-grid">
+          <!-- Joined Teams & Progress -->
+          <div class="card">
+            <div class="flex items-center justify-between mb-2">
+              <h2>Joined Teams &amp; Progress</h2>
+              <div class="flex gap-1">
+                <a href="/admin/questions.html" class="btn btn-secondary btn-sm">Questions (<span id="q-ready-count">0/20</span>)</a>
+                <a href="/admin/live-control.html" class="btn btn-primary btn-sm">Live Control</a>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Team</th>
+                    <th>Captain</th>
+                    <th>Connection</th>
+                    <th>Score</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-teams-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PIN, QR Code & LAN Access -->
+          <div class="card">
+            <h2 class="mb-2">LAN Join Access</h2>
+            <div class="qr-box">
+              <div class="text-muted" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.1em;">6-Digit Game PIN</div>
+              <div class="pin-code" id="dash-pin">------</div>
+              <img id="dash-qr" class="qr-img" src="" alt="Game Join QR Code">
+              <div class="form-group" style="width:100%;margin-bottom:4px;">
+                <label class="form-label" for="dash-join-url">LAN Joining URL</label>
+                <div class="flex gap-1">
+                  <input id="dash-join-url" class="input mono" type="text" readonly style="font-size:0.84rem;">
+                  <button type="button" id="copy-join-url-btn" class="btn btn-secondary btn-sm">Copy</button>
+                </div>
+              </div>
+              <div id="dash-lan-note" class="text-muted" style="font-size:0.78rem;"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/icons.js"></script>
+  <script src="/js/admin-common.js"></script>
+  <script src="/js/admin-dashboard.js"></script>
+</body>
+</html>

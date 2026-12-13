@@ -1,0 +1,411 @@
+/* ==========================================================================
+   PIXEL CHALLENGE — Admin Desktop Dashboard Styles
+   ========================================================================== */
+
+.admin-layout {
+  display: grid;
+  grid-template-columns: 256px 1fr;
+  min-height: 100vh;
+}
+
+.admin-sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: all var(--transition);
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+.admin-nav-link:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+.admin-nav-link.active {
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-color: rgba(0, 217, 255, 0.28);
+}
+
+.admin-main {
+  padding: 26px 32px 48px;
+  max-width: 1440px;
+  width: 100%;
+}
+
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-title {
+  font-size: 1.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.game-selector-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.game-selector-bar .select {
+  min-width: 240px;
+  width: auto;
+  min-height: 38px;
+  padding: 6px 12px;
+}
+
+/* Overview Metrics Grid */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+.metric-label {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.metric-value {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
+}
+
+/* QR box */
+.qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+.qr-img {
+  width: 200px;
+  height: 200px;
+  background: #FFFFFF;
+  padding: 8px;
+  border-radius: var(--radius-md);
+}
+
+/* Question Builder */
+.question-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+.question-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.question-thumb-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  padding: 6px;
+}
+.question-thumb-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  gap: 6px;
+}
+.question-thumb-grid.count-1 {
+  grid-template-columns: 1fr;
+}
+.question-thumb-grid.count-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.question-thumb-grid.count-3,
+.question-thumb-grid.count-4 {
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+}
+.question-thumb-cell {
+  background: #070A0E;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+.question-thumb-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.question-img-count-pill {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(11, 15, 20, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+/* 4-Slot Upload Grid inside Modal */
+.upload-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.upload-slot-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.upload-slot-card.required-slot {
+  border-color: rgba(0, 217, 255, 0.32);
+}
+.upload-slot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.upload-slot-preview {
+  aspect-ratio: 16 / 10;
+  background: #070A0E;
+  border: 1px dashed rgba(148, 163, 184, 0.24);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 4px;
+}
+.upload-slot-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.upload-slot-filename {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 600px) {
+  .upload-slots-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.question-num-pill {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(11, 15, 20, 0.88);
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+.question-card-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+/* Live Control */
+.live-control-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.live-timer-readout {
+  font-family: var(--font-mono);
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+}
+.live-timer-readout.urgent {
+  color: var(--error);
+}
+.live-timer-readout.paused {
+  color: var(--gold);
+}
+.live-image-stage {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 14px;
+  padding: 8px;
+  min-height: 190px;
+}
+.live-image-grid {
+  width: 100%;
+  display: grid;
+  gap: 8px;
+}
+.live-image-grid.count-1 { grid-template-columns: 1fr; }
+.live-image-grid.count-2 { grid-template-columns: repeat(2, 1fr); }
+.live-image-grid.count-3,
+.live-image-grid.count-4 { grid-template-columns: repeat(2, 1fr); }
+.live-image-tile {
+  aspect-ratio: 16 / 10;
+  background: #070A0E;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.live-image-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 12, 0.8);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 2000;
+}
+.modal-dialog {
+  width: 100%;
+  max-width: 580px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 1080px) {
+  .two-col-grid,
+  .live-control-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+  .admin-sidebar {
+    position: fixed;
+    left: -270px;
+    top: 0;
+    z-index: 1500;
+    width: 256px;
+    transition: left 200ms ease;
+  }
+  .admin-sidebar.open {
+    left: 0;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+  .admin-main {
+    padding: 18px 16px 40px;
+  }
+}

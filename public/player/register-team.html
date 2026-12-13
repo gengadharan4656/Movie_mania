@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Registration — PIXEL CHALLENGE</title>
+  <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="/css/player.css">
+</head>
+<body>
+  <main class="player-shell" style="padding-top:24px;padding-bottom:40px;">
+    <header class="player-header">
+      <a href="/" class="brand">
+        <img src="/assets/logo.svg" alt="PIXEL CHALLENGE" class="brand-logo">
+        <div>
+          <div class="brand-title">PIXEL CHALLENGE</div>
+          <div class="brand-tagline" id="game-subtitle">Team Setup</div>
+        </div>
+      </a>
+      <span class="badge badge-cyan mono" id="pin-badge">PIN ------</span>
+    </header>
+
+    <section class="card card-glow">
+      <h1 class="mb-1" style="font-size:1.6rem;">Create Your Team Identity</h1>
+      <p class="text-muted mb-2">Choose your team name, captain, and avatar emblem before entering the waiting room.</p>
+
+      <div class="team-preview-banner">
+        <div id="preview-icon"></div>
+        <div>
+          <div class="text-muted" style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;">Live Identity Preview</div>
+          <div class="team-preview-name" id="preview-name">TEAM EAGLE WARRIORS</div>
+          <div class="text-muted" style="font-size:0.84rem;" id="preview-captain">Captain: —</div>
+        </div>
+      </div>
+
+      <div id="reg-error" class="alert alert-error hidden"></div>
+
+      <form id="register-form" autocomplete="off">
+        <div class="form-group">
+          <label for="team-name" class="form-label">Team Name</label>
+          <input id="team-name" class="input" type="text" maxlength="32" placeholder="e.g. Thunder Hawks" required>
+          <span class="form-hint">Must be unique in this game (up to 32 characters).</span>
+        </div>
+
+        <div class="form-group">
+          <label for="captain-name" class="form-label">Captain Name</label>
+          <input id="captain-name" class="input" type="text" maxlength="32" placeholder="e.g. Aarav" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Select Team Icon (<span id="selected-icon-label">Eagle</span>)</label>
+          <div class="icon-tabs" id="icon-tabs">
+            <button type="button" class="icon-tab active" data-cat="All">All (42)</button>
+            <button type="button" class="icon-tab" data-cat="Animals">Animals (15)</button>
+            <button type="button" class="icon-tab" data-cat="Birds">Birds (12)</button>
+            <button type="button" class="icon-tab" data-cat="Other">Other (15)</button>
+          </div>
+          <div class="icon-grid" id="icon-grid"></div>
+        </div>
+
+        <button id="register-btn" type="submit" class="btn btn-primary btn-lg btn-block">Join Waiting Room</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/icons.js"></script>
+  <script src="/js/player-register.js"></script>
+</body>
+</html>

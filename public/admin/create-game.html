@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Game — PIXEL CHALLENGE</title>
+  <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar"></aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div class="flex items-center gap-2">
+          <button type="button" id="mobile-menu-btn" class="btn btn-secondary btn-sm mobile-menu-btn">Menu</button>
+          <h1 class="page-title">Create Game</h1>
+        </div>
+        <div class="game-selector-bar">
+          <select id="active-game-select" class="select"></select>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <section class="card">
+          <h2 class="mb-2">New Challenge Configuration</h2>
+          <div id="create-error" class="alert alert-error hidden"></div>
+
+          <form id="create-game-form">
+            <div class="form-group">
+              <label for="game-name" class="form-label">Game Name</label>
+              <input id="game-name" class="input" type="text" value="PIXEL CHALLENGE" maxlength="60" required>
+            </div>
+            <div class="flex gap-2 flex-wrap">
+              <div class="form-group" style="flex:1;min-width:150px;">
+                <label for="total-questions" class="form-label">Total Questions</label>
+                <input id="total-questions" class="input" type="number" min="1" max="50" value="20" required>
+              </div>
+              <div class="form-group" style="flex:1;min-width:150px;">
+                <label for="timer-duration" class="form-label">Seconds / Question</label>
+                <input id="timer-duration" class="input" type="number" min="5" max="300" value="30" required>
+              </div>
+            </div>
+            <div class="flex gap-2 flex-wrap">
+              <div class="form-group" style="flex:1;min-width:150px;">
+                <label for="points-correct" class="form-label">Points / Correct</label>
+                <input id="points-correct" class="input" type="number" min="1" max="100" value="5" required>
+              </div>
+              <div class="form-group" style="flex:1;min-width:150px;">
+                <label for="max-teams" class="form-label">Maximum Teams</label>
+                <input id="max-teams" class="input" type="number" min="2" max="200" value="50" required>
+              </div>
+            </div>
+
+            <button type="submit" id="create-submit-btn" class="btn btn-primary btn-lg btn-block">Generate Game PIN &amp; QR</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2 class="mb-2">Existing Games</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>PIN</th>
+                  <th>Name</th>
+                  <th>Status</th>
+                  <th>Teams</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="games-list-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin-common.js"></script>
+  <script src="/js/admin-create-game.js"></script>
+</body>
+</html>

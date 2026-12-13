@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — PIXEL CHALLENGE</title>
+  <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="/css/player.css">
+</head>
+<body>
+  <main class="hero-shell">
+    <div class="hero-card card card-glow" style="max-width:440px;">
+      <div class="flex items-center justify-between mb-3">
+        <a href="/" class="brand">
+          <img src="/assets/logo.svg" alt="PIXEL CHALLENGE" class="brand-logo">
+          <div>
+            <div class="brand-title">PIXEL CHALLENGE</div>
+            <div class="brand-tagline">Admin Console</div>
+          </div>
+        </a>
+        <span class="badge badge-gold">Host Auth</span>
+      </div>
+
+      <h1 class="mb-1" style="font-size:1.6rem;">Administrator Sign In</h1>
+      <p class="text-muted mb-3">Sign in to manage games, upload 20 image questions, and control live matches.</p>
+
+      <div id="login-error" class="alert alert-error hidden"></div>
+
+      <form id="login-form" autocomplete="on">
+        <div class="form-group">
+          <label for="username" class="form-label">Username</label>
+          <input id="username" name="username" class="input" type="text" placeholder="admin" required autofocus>
+        </div>
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <input id="password" name="password" class="input" type="password" placeholder="Enter admin password" required>
+        </div>
+        <button id="login-btn" type="submit" class="btn btn-primary btn-lg btn-block">Sign In to Dashboard</button>
+      </form>
+
+      <div class="mt-3 text-center">
+        <a href="/" class="text-muted" style="font-size:0.85rem;">&larr; Return to Player Landing</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin-login.js"></script>
+</body>
+</html>

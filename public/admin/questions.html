@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Questions — PIXEL CHALLENGE</title>
+  <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar"></aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div class="flex items-center gap-2">
+          <button type="button" id="mobile-menu-btn" class="btn btn-secondary btn-sm mobile-menu-btn">Menu</button>
+          <h1 class="page-title">Manage Questions</h1>
+        </div>
+        <div class="game-selector-bar">
+          <select id="active-game-select" class="select"></select>
+          <span id="readiness-badge" class="badge badge-warning">0 / 20 Ready</span>
+          <button type="button" id="add-question-btn" class="btn btn-primary btn-sm">+ Add Question</button>
+        </div>
+      </div>
+
+      <div id="locked-warning" class="alert alert-warning hidden">
+        This game has already started or completed. Questions are locked to preserve quiz integrity.
+      </div>
+
+      <div id="questions-grid" class="question-list-grid"></div>
+    </main>
+  </div>
+
+  <!-- Add/Edit Question Modal -->
+  <div id="q-modal" class="modal-backdrop hidden">
+    <div class="modal-dialog" style="max-width:740px;">
+      <div class="flex items-center justify-between mb-2">
+        <h2 id="q-modal-title">Add Question</h2>
+        <button type="button" id="q-modal-close" class="btn btn-ghost btn-sm">Close</button>
+      </div>
+
+      <div id="q-modal-error" class="alert alert-error hidden"></div>
+
+      <form id="q-form">
+        <input type="hidden" id="q-id">
+        <div class="form-group">
+          <label for="q-number" class="form-label">Question Number</label>
+          <input id="q-number" class="input" type="number" min="1" max="50" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Question Images (Upload up to 4 Images — JPG, JPEG, PNG, WEBP, max 8MB each)</label>
+          <div id="q-slots-grid" class="upload-slots-grid"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="q-correct" class="form-label">Correct Answer</label>
+          <input id="q-correct" class="input" type="text" maxlength="140" placeholder="e.g. Peacock" required>
+        </div>
+
+        <div class="form-group">
+          <label for="q-alternatives" class="form-label">Alternative Accepted Answers (one per line or comma-separated)</label>
+          <textarea id="q-alternatives" class="textarea" placeholder="Indian peafowl&#10;Peafowl"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="q-hint" class="form-label">Optional Hint</label>
+          <input id="q-hint" class="input" type="text" maxlength="160" placeholder="e.g. National bird of India">
+        </div>
+
+        <div class="flex gap-2 justify-between">
+          <button type="button" id="q-cancel-btn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="q-save-btn" class="btn btn-primary">Save Question</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin-common.js"></script>
+  <script src="/js/admin-questions.js"></script>
+</body>
+</html>

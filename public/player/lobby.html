@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waiting Room — PIXEL CHALLENGE</title>
+  <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="/css/player.css">
+</head>
+<body>
+  <main class="player-shell">
+    <header class="player-header">
+      <div class="brand">
+        <img src="/assets/logo.svg" alt="PIXEL CHALLENGE" class="brand-logo">
+        <div>
+          <div class="brand-title">PIXEL CHALLENGE</div>
+          <div class="brand-tagline" id="lobby-game-name">Waiting Room</div>
+        </div>
+      </div>
+      <span id="conn-badge" class="badge badge-cyan"><span class="dot dot-cyan"></span> Connecting</span>
+    </header>
+
+    <section class="card card-glow text-center">
+      <div class="flex justify-center mb-2" id="lobby-team-avatar"></div>
+      <h1 id="lobby-welcome" style="font-size:1.75rem;text-transform:uppercase;">WELCOME!</h1>
+      <p class="text-muted mt-1 mb-2" id="lobby-captain-line">Captain: —</p>
+
+      <div class="alert alert-info" style="max-width:460px;margin:0 auto 20px;">
+        Your team has successfully joined.<br>
+        <strong>Waiting for the administrator to start the challenge.</strong>
+      </div>
+
+      <div class="metrics-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px;">
+        <div class="card-elevated">
+          <div class="text-muted" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;">Game PIN</div>
+          <div class="mono text-accent" style="font-size:1.5rem;font-weight:800;" id="lobby-pin">------</div>
+        </div>
+        <div class="card-elevated">
+          <div class="text-muted" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;">Teams Joined</div>
+          <div class="font-display text-gold" style="font-size:1.6rem;font-weight:800;" id="lobby-team-count">0</div>
+        </div>
+        <div class="card-elevated">
+          <div class="text-muted" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;">Questions</div>
+          <div class="font-display" style="font-size:1.6rem;font-weight:800;" id="lobby-total-q">20</div>
+        </div>
+      </div>
+
+      <p class="text-muted" style="font-size:0.84rem;">Keep this screen open on your primary device. The quiz will launch automatically.</p>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/icons.js"></script>
+  <script src="/js/player-lobby.js"></script>
+</body>
+</html>

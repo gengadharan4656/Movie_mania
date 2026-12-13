@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teams — PIXEL CHALLENGE</title>
+  <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar"></aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div class="flex items-center gap-2">
+          <button type="button" id="mobile-menu-btn" class="btn btn-secondary btn-sm mobile-menu-btn">Menu</button>
+          <h1 class="page-title">Teams</h1>
+        </div>
+        <div class="game-selector-bar">
+          <select id="active-game-select" class="select"></select>
+          <button type="button" id="toggle-reg-btn" class="btn btn-secondary btn-sm">Close Registration</button>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+          <div>
+            <h2>Registered Teams (<span id="teams-count">0</span> / <span id="teams-max">50</span>)</h2>
+            <p class="text-muted" style="font-size:0.86rem;">Registration status: <span id="reg-status-label" class="badge badge-success">Open</span></p>
+          </div>
+          <span class="text-muted" style="font-size:0.85rem;">Live updates enabled</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Icon</th>
+                <th>Team Name</th>
+                <th>Captain</th>
+                <th>Connection</th>
+                <th>Joined At</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="teams-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/icons.js"></script>
+  <script src="/js/admin-common.js"></script>
+  <script src="/js/admin-teams.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Game — PIXEL CHALLENGE</title>
+  <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="/css/player.css">
+</head>
+<body>
+  <main class="hero-shell">
+    <div class="hero-card card card-glow">
+      <div class="flex items-center justify-between mb-3">
+        <a href="/" class="brand">
+          <img src="/assets/logo.svg" alt="PIXEL CHALLENGE" class="brand-logo">
+          <div>
+            <div class="brand-title">PIXEL CHALLENGE</div>
+            <div class="brand-tagline">Player Join</div>
+          </div>
+        </a>
+        <span class="badge badge-cyan">LAN Quiz</span>
+      </div>
+
+      <h1 class="mb-1" style="font-size:1.65rem;">Enter Game PIN</h1>
+      <p class="text-muted mb-3">Ask your quiz host for the 6-digit PIN or scan the QR code on the main screen.</p>
+
+      <div id="join-error" class="alert alert-error hidden"></div>
+
+      <form id="join-pin-form" autocomplete="off">
+        <div class="form-group">
+          <label for="game-pin" class="form-label">6-Digit Game PIN</label>
+          <input id="game-pin" class="input pin-input" type="text" inputmode="numeric" maxlength="6" placeholder="123456" required autofocus>
+        </div>
+        <button id="join-submit-btn" type="submit" class="btn btn-primary btn-lg btn-block">Continue to Team Setup</button>
+      </form>
+
+      <div class="mt-3 text-center">
+        <a href="/" class="text-muted" style="font-size:0.86rem;">&larr; Back to Home</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/player-join.js"></script>
+</body>
+</html>

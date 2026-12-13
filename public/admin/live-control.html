@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Control — PIXEL CHALLENGE</title>
+  <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar"></aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div class="flex items-center gap-2">
+          <button type="button" id="mobile-menu-btn" class="btn btn-secondary btn-sm mobile-menu-btn">Menu</button>
+          <h1 class="page-title">Live Control</h1>
+        </div>
+        <div class="game-selector-bar">
+          <select id="active-game-select" class="select"></select>
+          <span id="live-status-badge" class="badge badge-muted">—</span>
+        </div>
+      </div>
+
+      <div class="live-control-grid">
+        <!-- Left: Timer & Question Control -->
+        <section class="card">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-muted" style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.08em;">Question Progress</span>
+            <span id="live-q-badge" class="badge badge-cyan mono">0 / 20</span>
+          </div>
+
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <div class="text-muted" style="font-size:0.75rem;text-transform:uppercase;">Server Timer</div>
+              <div id="live-timer" class="live-timer-readout">--s</div>
+            </div>
+            <span id="live-phase-badge" class="badge badge-muted">Idle</span>
+          </div>
+
+          <div class="live-image-stage">
+            <div id="live-q-images" class="live-image-grid hidden"></div>
+            <span id="live-q-placeholder" class="text-muted">Start the game or advance to a question to preview it here.</span>
+          </div>
+
+          <div id="live-q-answer-box" class="alert alert-info hidden" style="margin-bottom:14px;">
+            <div><strong>Correct Answer:</strong> <span id="live-q-correct"></span></div>
+            <div class="text-muted" style="font-size:0.84rem;">Alternatives: <span id="live-q-alts">None</span></div>
+          </div>
+
+          <div class="flex flex-wrap gap-1">
+            <button type="button" id="btn-start-game" class="btn btn-success btn-block mb-1">Start Game &amp; Launch Q1</button>
+            <button type="button" id="btn-next-q" class="btn btn-primary btn-block mb-1 hidden">Start Next Question</button>
+            <button type="button" id="btn-pause" class="btn btn-gold hidden" style="flex:1;">Pause Timer</button>
+            <button type="button" id="btn-resume" class="btn btn-success hidden" style="flex:1;">Resume Timer</button>
+            <button type="button" id="btn-lock-q" class="btn btn-danger hidden" style="flex:1;">Close / Lock Question</button>
+            <button type="button" id="btn-complete-game" class="btn btn-gold btn-block hidden mt-1">Complete Game &amp; Review</button>
+          </div>
+        </section>
+
+        <!-- Right: Live Team Status & Submissions -->
+        <section class="card">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+            <h2>Live Team Status &amp; Submissions</h2>
+            <span id="live-sub-summary" class="badge badge-cyan">0 / 0 Submitted</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Team</th>
+                  <th>Connection</th>
+                  <th>Submission</th>
+                  <th>Submitted Answer</th>
+                  <th>Score</th>
+                  <th>Override</th>
+                </tr>
+              </thead>
+              <tbody id="live-teams-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Score Override Modal -->
+  <div id="override-modal" class="modal-backdrop hidden">
+    <div class="modal-dialog" style="max-width:460px;">
+      <div class="flex items-center justify-between mb-2">
+        <h2>Override Answer Evaluation</h2>
+        <button type="button" id="ov-close" class="btn btn-ghost btn-sm">Close</button>
+      </div>
+      <p class="text-muted mb-2" id="ov-context"></p>
+      <form id="override-form">
+        <input type="hidden" id="ov-team-id">
+        <input type="hidden" id="ov-question-id">
+        <div class="form-group">
+          <label for="ov-result" class="form-label">Admin Decision</label>
+          <select id="ov-result" class="select">
+            <option value="correct">Correct (+5 pts)</option>
+            <option value="incorrect">Incorrect (0 pts)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="ov-reason" class="form-label">Adjustment Reason (Audit Log)</label>
+          <input id="ov-reason" class="input" type="text" maxlength="200" placeholder="e.g. Minor spelling typo accepted" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save Override &amp; Recalculate</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/icons.js"></script>
+  <script src="/js/admin-common.js"></script>
+  <script src="/js/admin-live-control.js"></script>
+</body>
+</html>

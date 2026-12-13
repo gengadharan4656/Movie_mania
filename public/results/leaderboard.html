@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Leaderboard — PIXEL CHALLENGE</title>
+  <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="/css/player.css">
+</head>
+<body>
+  <main class="player-shell" style="max-width:1040px;padding-bottom:48px;">
+    <header class="player-header no-print">
+      <a href="/" class="brand">
+        <img src="/assets/logo.svg" alt="PIXEL CHALLENGE" class="brand-logo">
+        <div>
+          <div class="brand-title">PIXEL CHALLENGE</div>
+          <div class="brand-tagline" id="res-game-name">Official Results</div>
+        </div>
+      </a>
+      <div class="flex gap-2">
+        <button type="button" onclick="window.print()" class="btn btn-secondary btn-sm">Print Results</button>
+        <a href="/" class="btn btn-ghost btn-sm">Home</a>
+      </div>
+    </header>
+
+    <div id="locked-banner" class="card text-center hidden">
+      <h2 class="mb-1 text-gold">Results Locked</h2>
+      <p class="text-muted" id="locked-message">Correct answers and rankings remain hidden until the administrator officially reveals them after all questions.</p>
+    </div>
+
+    <div id="results-content" class="hidden">
+      <div class="text-center mb-2">
+        <span class="badge badge-gold">Official Final Standings</span>
+        <h1 class="mt-1" style="font-size:2.1rem;" id="res-heading">PIXEL CHALLENGE LEADERBOARD</h1>
+        <p class="text-muted" id="res-meta"></p>
+      </div>
+
+      <!-- Top 3 Podium -->
+      <section id="podium-section" class="podium-grid"></section>
+
+      <!-- Ranked Leaderboard Table -->
+      <section class="card mb-3">
+        <h2 class="mb-2">All Teams</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Team</th>
+                <th>Correct</th>
+                <th>Wrong</th>
+                <th>Unanswered</th>
+                <th>Final Score</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Revealed 20 Correct Answers -->
+      <section class="card">
+        <h2 class="mb-2">Revealed Correct Answers</h2>
+        <div id="revealed-answers-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/icons.js"></script>
+  <script src="/js/leaderboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gameplay — PIXEL CHALLENGE</title>
+  <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="/css/player.css">
+</head>
+<body>
+  <main class="player-shell">
+    <!-- Distraction-Free Header -->
+    <header class="player-header">
+      <div class="flex items-center gap-2">
+        <img src="/assets/logo.svg" alt="PIXEL CHALLENGE" class="brand-logo" style="width:32px;height:32px;">
+        <div id="hdr-team-avatar"></div>
+        <div>
+          <div id="hdr-team-name" class="font-display" style="font-size:1.05rem;font-weight:800;text-transform:uppercase;line-height:1.1;">TEAM</div>
+          <div id="hdr-conn" class="text-muted" style="font-size:0.75rem;">Connected</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="badge badge-cyan mono" id="hdr-q-counter">00 / 20</span>
+      </div>
+    </header>
+
+    <!-- Synchronized Timer Bar -->
+    <div id="timer-bar" class="game-timer-bar">
+      <div>
+        <div class="text-muted" style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;">Time Left</div>
+        <div id="timer-digits" class="timer-digits">--s</div>
+      </div>
+      <div class="timer-progress-track">
+        <div id="timer-progress-fill" class="timer-progress-fill" style="width:100%;"></div>
+      </div>
+      <span id="phase-badge" class="badge badge-muted">Waiting</span>
+    </div>
+
+    <!-- Waiting Between Questions / Before Q1 -->
+    <section id="state-waiting" class="card text-center">
+      <h2 class="mb-1" id="waiting-title">Get Ready!</h2>
+      <p class="text-muted" id="waiting-subtitle">Waiting for the administrator to launch the next image question...</p>
+    </section>
+
+    <!-- Active Question Card -->
+    <section id="state-question" class="card hidden">
+      <div class="question-stage">
+        <div id="question-images-grid" class="question-images-grid count-1"></div>
+      </div>
+
+      <div id="question-hint-box" class="alert alert-info hidden" style="margin-bottom:14px;">
+        <strong>Hint:</strong> <span id="question-hint-text"></span>
+      </div>
+
+      <!-- Answer Submission Form -->
+      <form id="answer-form" autocomplete="off">
+        <div class="form-group">
+          <label for="answer-input" class="form-label">Your Final Answer</label>
+          <input id="answer-input" class="input" type="text" maxlength="140" placeholder="Type what you see in the image..." required>
+        </div>
+        <button id="submit-answer-btn" type="submit" class="btn btn-primary btn-lg btn-block">Submit Answer</button>
+      </form>
+
+      <!-- Submission Confirmation / Locked Notice -->
+      <div id="answer-status-box" class="alert hidden mt-2" style="margin-bottom:0;"></div>
+    </section>
+
+    <!-- Completed / Awaiting Reveal State -->
+    <section id="state-completed" class="card card-glow text-center hidden">
+      <h2 class="mb-1 text-gold" style="font-size:1.7rem;">Challenge Completed!</h2>
+      <p class="text-muted mb-2">All questions have finished. The administrator is reviewing answers and will reveal the official results shortly.</p>
+      <a id="view-results-btn" href="/results/leaderboard.html" class="btn btn-gold btn-lg hidden">View Final Leaderboard & Answers</a>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/icons.js"></script>
+  <script src="/js/player-game.js"></script>
+</body>
+</html>
